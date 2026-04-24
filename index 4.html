@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شاورما إكسبريس - المنيو</title>
+
+<style>
+:root{
+  /* ألوان مستوحاة من الشاورما واللوجو الجديد */
+  --primary:#e67e22; /* برتقالي شاورما */
+  --accent:#c0392b;  /* أحمر فاتح للشهية */
+  --bg:#121212;
+  --card:#1a1a1a;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--bg);
+  color:white;
+  margin:0;
+  padding:15px;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  margin-bottom:25px;
+}
+header img{
+  width:140px;
+  border-radius:50%;
+  background:white;
+  padding:5px;
+  box-shadow: 0 0 15px rgba(230, 126, 34, 0.4);
+}
+header h1{
+  color:var(--primary);
+  margin:10px 0 0;
+}
+.bio {
+  opacity:.8;
+  font-size: 14px;
+  color: #f1c40f; /* لون ذهبي خفيف للبيو */
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+/* CATEGORY */
+.category{
+  background:var(--primary);
+  color:white;
+  padding:6px 15px;
+  border-radius:50px;
+  display:inline-block;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  box-shadow:0 5px 12px rgba(0,0,0,.4);
+}
+
+.info h3{
+  margin:0;
+}
+.info p{
+  margin:5px 0 0;
+  font-size:13px;
+  color:#aaa;
+}
+
+.price{
+  color:var(--primary);
+  font-weight:bold;
+}
+
+/* BUTTON */
+.btn{
+  background:var(--accent);
+  border:none;
+  padding:8px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  z-index: 1000;
+}
+
+.box{
+  background:var(--card);
+  max-width:400px;
+  margin:20% auto;
+  padding:20px;
+  border-radius:12px;
+  border:2px solid var(--primary);
+}
+
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  background:#333;
+  border:none;
+  color:white;
+  border-radius:8px;
+  box-sizing: border-box;
+}
+
+.wa{
+  display:block;
+  text-align:center;
+  background:#25d366;
+  padding:12px;
+  border-radius:8px;
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+}
+
+.close{
+  text-align:center;
+  margin-top:10px;
+  cursor:pointer;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="https://i.ibb.co/Y7GyW51H/logo.png" alt="لوجو شاورما إكسبريس">
+<h1>شاورما إكسبريس 🌯</h1>
+<p class="bio">توصيل احترافي وسريع - الدفع عند الاستلام</p>
+</header>
+
+<div class="category">🌯 الشاورما</div>
+
+<div class="card">
+<div class="info">
+<h3>شاورما دجاج (كبير)</h3>
+<p>ثومية، مخلل، بطاطس مقلية</p>
+</div>
+<div class="price">35 DH</div>
+<button class="btn" onclick="openOrder('شاورما دجاج كبير')">طلب</button>
+</div>
+
+<div class="card">
+<div class="info">
+<h3>شاورما ميكس</h3>
+<p>لحم ودجاج، صوص خاص، جبن</p>
+</div>
+<div class="price">40 DH</div>
+<button class="btn" onclick="openOrder('شاورما ميكس')">طلب</button>
+</div>
+
+<div class="category">🍟 وجبات سريعة</div>
+
+<div class="card">
+<div class="info">
+<h3>صحن شاورما عائلي</h3>
+<p>مجموعة متنوعة مع السلطات والصوصات</p>
+</div>
+<div class="price">85 DH</div>
+<button class="btn" onclick="openOrder('صحن شاورما عائلي')">طلب</button>
+</div>
+
+<div id="modal" class="modal">
+<div class="box">
+
+<h3 id="title" style="color:var(--primary)"></h3>
+
+<input id="name" placeholder="الإسم الكامل">
+<input id="addr" placeholder="العنوان بالتفصيل">
+<textarea id="note" placeholder="ملاحظات (مثلاً: بدون مخلل، صوص زيادة...)"></textarea>
+
+<a id="wa" class="wa">تأكيد الطلب عبر واتساب</a>
+
+<div class="close" onclick="closeModal()">رجوع</div>
+
+</div>
+</div>
+
+<script>
+let item="";
+// رقم الهاتف الجديد: 0617654344
+const phone="212617654344";
+
+function openOrder(n){
+  item=n;
+  document.getElementById("title").innerText="طلب: "+n;
+  document.getElementById("modal").style.display="block";
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+document.getElementById("wa").onclick=function(e){
+  let n=document.getElementById("name").value;
+  let a=document.getElementById("addr").value;
+  let note=document.getElementById("note").value;
+
+  if(!n || !a){
+    alert("عمر الإسم والعنوان باش نوصلو ليك الماكلة");
+    e.preventDefault();
+    return;
+  }
+
+  let msg=`طلب جديد من شاورما إكسبريس%0A🌯 ${item}%0A👤 ${n}%0A📍 ${a}%0A📝 ${note}`;
+  this.href=`https://wa.me/${phone}?text=${msg}`;
+}
+</script>
+
+</body>
+</html>
